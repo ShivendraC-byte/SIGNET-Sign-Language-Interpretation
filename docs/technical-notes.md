@@ -16,7 +16,7 @@ The included source must not be represented as the implementation of the edge-de
 
 ## 2. Flex-sensor measurement model
 
-The thesis hardware description specifies **five flex sensors**, one for each finger position, connected as voltage dividers using 1 kΩ resistors. A flex sensor is a variable resistance element: bending changes its resistance. For the topology described (5 V → fixed resistor → analog node → flex sensor → ground),
+The glove uses **five flex sensors**, one for each finger position, connected as voltage dividers using 1 kΩ resistors. A flex sensor is a variable-resistance element: bending changes its resistance. For the topology described (5 V → fixed resistor → analog node → flex sensor → ground),
 
 \[
 V_{out}=V_{CC}\frac{R_{flex}}{R_{fixed}+R_{flex}}.
@@ -86,7 +86,7 @@ The abstract separately describes OCR text extraction followed by CNN categoriza
 
 ## 6. Implementation checks and known gaps
 
-1. **Five flex sensors vs code:** five sensors are part of the glove hardware description, but the sketch only reads the ADXL345. The flex inputs do not currently contribute to a decision.
+1. **Five flex sensors vs code:** five sensors are part of the glove hardware, but the sketch only reads the ADXL345. The flex inputs do not currently contribute to a decision.
 2. **Sensor-name inconsistency:** the sketch uses ADXL345 software and you confirmed ADXL345 was used; one thesis wiring paragraph says MPU6050.
 3. **I²C naming:** Uno R3 uses A4/SDA and A5/SCL. The thesis has “SLR” for the second signal in one line; this is treated as a typographical error.
 4. **Serial pin conflict:** `SoftwareSerial bluetooth(0, 1)` uses pins that are the Uno hardware UART pins for USB Serial. The thesis says Bluetooth TX/RX connect to Arduino TX/RX, but the sketch’s software serial mapping and `Serial.begin()` need to be reconciled before hardware reproduction.
