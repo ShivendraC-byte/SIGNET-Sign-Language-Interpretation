@@ -1,6 +1,6 @@
 # SIGNET: Sign Language Interpretation Using Edge Detection
 
-Team B.Tech. project in Electronics and Communication Engineering at Madan Mohan Malaviya University of Technology, Gorakhpur (2023-2024).
+B.Tech. project in Electronics and Communication Engineering at Madan Mohan Malaviya University of Technology, Gorakhpur (2023-2024).
 
 This repository organizes the work described in the thesis and includes the Arduino sketch printed in it. The thesis covers two distinct directions: image-based sign recognition described with CNN/OCR, and a wearable Arduino gesture vocalizer. Their implementation evidence is different, so this page keeps them separate.
 
