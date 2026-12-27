@@ -28,18 +28,3 @@ arduino/    Arduino sketch transcribed from the thesis
 docs/       Project record and implementation notes
 results/    What the thesis does and does not report
 ```
-
-## Important implementation notes
-
-- The sketch reads accelerometer values. It does not read the four flex sensors described in the hardware section.
-- The sketch includes the ADXL345 library, while one wiring paragraph names an MPU6050. Confirm the actual sensor before reproducing the build.
-- The sketch assigns SoftwareSerial to pins 0 and 1 while also starting `Serial` on the Arduino Uno. Those pins are the Uno's hardware serial pins, so check the wiring and serial behavior before using the sketch on hardware.
-- The thesis claims high accuracy in its abstract but gives no numerical accuracy, dataset size, confusion matrix, or latency measurement.
-
-See [technical notes](docs/technical-notes.md) for the threshold rules and source-to-code details, and [results notes](results/README.md) for the evidence available in the thesis.
-
-## Team and source document
-
-The thesis credits Shivanshu Mishra, Suyash Singh, Shivendra Chaurasia, and Kumari Shweta, under the supervision of Dr. Pooja Lohia. Student roll numbers are omitted from this portfolio repository.
-
-The full thesis PDF is not included. The supplied thesis carries an all-rights-reserved notice; this repository contains a project summary and its Arduino code excerpt only.
