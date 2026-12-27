@@ -2,7 +2,11 @@
 
 **B.Tech. project · Electronics and Communication Engineering · MMMUT · 2023–2024**
 
-SIGNET is an assistive communication project intended to convert selected hand gestures into understandable outputs for communication between sign-language users and people who do not know sign language. The thesis discusses image-based ISL recognition using edge processing and CNNs, plus an OCR/CNN route for text in gesture images. Its implementation chapter also documents a wearable glove prototype. This repository includes the glove sketch from the thesis and records the image-based methods as thesis-described work; it does not contain their source code or model files.
+## About
+
+SIGNET is an assistive communication project intended to convert selected Indian Sign Language (ISL) hand gestures into readable labels, helping bridge communication between sign-language users and people who do not know sign language. The thesis discusses two image-based methods—edge processing with CNN gesture classification, and OCR followed by CNN categorization—and also documents a sensor glove prototype.
+
+This repository presents the wearable prototype and its Arduino sketch. The sketch classifies acceleration patterns into a small set of labels and sends them over Bluetooth serial. The five flex sensors are present in the glove hardware, but they are not read by the supplied sketch. The thesis’s image-processing and CNN/OCR methods are described for context; their source code, models, and evaluation data are not included.
 
 ## Wearable prototype
 
@@ -36,15 +40,15 @@ The included Arduino sketch is narrower than the full hardware description: it r
 
 A flex sensor changes resistance as it bends. In the thesis circuit, each sensor forms a voltage divider with a 1 kΩ resistor. With the fixed resistor connected to 5 V and the flex sensor from the analog node to ground, the node voltage is
 
-\[
+$$
 V_{out}=V_{CC}\frac{R_{flex}}{R_{fixed}+R_{flex}}, \qquad V_{CC}=5\text{ V},\;R_{fixed}=1\text{ k}\Omega.
-\]
+$$
 
 The Uno ADC converts that voltage to a digital reading. For the standard 10-bit Uno ADC and a 5 V reference,
 
-\[
+$$
 N\approx\mathrm{round}\left(1023\frac{V_{out}}{5\text{ V}}\right), \qquad N\in[0,1023].
-\]
+$$
 
 In principle, five analog channels provide a five-element finger-bend feature vector. The supplied sketch does not sample these channels, and the thesis gives no sensor-specific calibration values or validated flex-to-gesture mapping. Therefore this sensor model explains the documented circuit; it is not presented as implemented classifier behavior.
 
@@ -52,18 +56,18 @@ In principle, five analog channels provide a five-element finger-bend feature ve
 
 The ADXL345 measures acceleration on three orthogonal axes. Let the sampled vector be
 
-\[
+$$
 \mathbf{a}=[a_x, a_y, a_z]^T.
-\]
+$$
 
 The measured acceleration includes gravity when the sensor is stationary, so its axis values depend on how the sensor is mounted and how the hand is oriented. The sketch applies ordered, axis-aligned conditions to the values supplied by the Adafruit sensor library. The first matching condition determines the output:
 
 | Priority | Output label | Condition in the sketch |
 |---:|---|---|
-| 1 | `Water` | \(a_y < -9\) and \(a_z < 4\) |
-| 2 | `Food` | \(a_y > 6\) and \(a_z < 5\) |
-| 3 | `Medicine` | \(a_x > 7\) and \(a_z < 8\) |
-| 4 | `Washroom` | \(a_x < -2\) and \(a_z < 8.75\) |
+| 1 | `Water` | $a_y < -9$ and $a_z < 4$ |
+| 2 | `Food` | $a_y > 6$ and $a_z < 5$ |
+| 3 | `Medicine` | $a_x > 7$ and $a_z < 8$ |
+| 4 | `Washroom` | $a_x < -2$ and $a_z < 8.75$ |
 | 5 | `All Good` | no earlier condition matches |
 
 The library reports acceleration in m/s², so the listed constants are interpreted in those units. These are fixed heuristic thresholds, not a trained model. Their useful operating region depends on sensor orientation, mounting, user motion, and calibration. The thesis does not report threshold tuning data, participant testing, confusion matrix, or measured accuracy.

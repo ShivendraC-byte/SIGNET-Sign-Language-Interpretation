@@ -18,21 +18,21 @@ The included source must not be represented as the implementation of the edge-de
 
 The glove uses **five flex sensors**, one for each finger position, connected as voltage dividers using 1 kΩ resistors. A flex sensor is a variable-resistance element: bending changes its resistance. For the topology described (5 V → fixed resistor → analog node → flex sensor → ground),
 
-\[
+$$
 V_{out}=V_{CC}\frac{R_{flex}}{R_{fixed}+R_{flex}}.
-\]
+$$
 
-Here, \(V_{CC}=5\,\mathrm{V}\) and \(R_{fixed}=1\,\mathrm{k}\Omega\). The Arduino Uno analog-to-digital converter samples each node. With a 10-bit ADC and the default 5 V analog reference, the ideal code is
+Here, $V_{CC}=5\,\mathrm{V}$ and $R_{fixed}=1\,\mathrm{k}\Omega$. The Arduino Uno analog-to-digital converter samples each node. With a 10-bit ADC and the default 5 V analog reference, the ideal code is
 
-\[
+$$
 N=\mathrm{round}\left(1023\frac{V_{out}}{V_{ref}}\right), \qquad N\in\{0,1,\ldots,1023\}.
-\]
+$$
 
 For five channels, a candidate bend feature vector is
 
-\[
+$$
 \mathbf{f}=[N_1,N_2,N_3,N_4,N_5]^T.
-\]
+$$
 
 This is the measurement theory implied by the documented circuit. The included `.ino` sketch does not configure or read five analog channels, and the thesis provides no calibration curves, bend-angle mapping, or class templates. Thus no numerical flex-sensor classifier can be reconstructed from the supplied material.
 
@@ -40,9 +40,9 @@ This is the measurement theory implied by the documented circuit. The included `
 
 The ADXL345 is a digital three-axis accelerometer. Its output can be represented as
 
-\[
+$$
 \mathbf{a}(t)=[a_x(t),a_y(t),a_z(t)]^T.
-\]
+$$
 
 The stationary sensor measures the gravity vector projected onto its axes. Hand rotation changes that projection; movement adds dynamic acceleration. Consequently, the threshold rules depend on sensor orientation and mounting. They are not invariant to rotating the glove or placing it differently.
 
@@ -50,10 +50,10 @@ The included sketch uses `Adafruit_ADXL345_U` and reads `event.acceleration.x`, 
 
 | Priority | Output | Boolean decision |
 |---:|---|---|
-| 1 | `Water` | \((a_y < -9) \land (a_z < 4)\) |
-| 2 | `Food` | \((a_y > 6) \land (a_z < 5)\) |
-| 3 | `Medicine` | \((a_x > 7) \land (a_z < 8)\) |
-| 4 | `Washroom` | \((a_x < -2) \land (a_z < 8.75)\) |
+| 1 | `Water` | $(a_y < -9) \land (a_z < 4)$ |
+| 2 | `Food` | $(a_y > 6) \land (a_z < 5)$ |
+| 3 | `Medicine` | $(a_x > 7) \land (a_z < 8)$ |
+| 4 | `Washroom` | $(a_x < -2) \land (a_z < 8.75)$ |
 | 5 | `All Good` | no preceding rule is true |
 
 The control logic is a first-match decision list, not a statistical classifier. If conditions overlap, priority determines the label. Threshold values are copied from the thesis sketch; the source provides no calibration protocol, training data, or accuracy evidence. The 200 ms delay in each branch limits the loop update frequency to at most about five decisions per second, before accounting for sensor and serial processing time.
@@ -62,25 +62,25 @@ The control logic is a first-match decision list, not a statistical classifier. 
 
 The intended hardware path can be modeled as
 
-\[
+$$
 \text{five finger bends} + \text{3-axis acceleration}
 \rightarrow \text{feature extraction}
 \rightarrow \text{gesture decision}
 \rightarrow \text{text label}
 \rightarrow \text{Bluetooth serial link}.
-\]
+$$
 
 Only the acceleration-to-label-to-serial portion is implemented by the checked-in sketch. It prints the label using USB `Serial` and also calls `bluetooth.println(...)`; the Bluetooth stream is initialized at 9600 baud. Speech output is outside this sketch and would require a receiver/application to convert the text to audio.
 
 ## 5. Image-based theory described by the thesis
 
-The thesis motivates an image route where edge detection can emphasize hand boundaries and shape transitions before CNN classification. In general form, an image \(I(x,y)\) is transformed into an edge representation \(E(x,y)\), then a learned model estimates class probabilities:
+The thesis motivates an image route where edge detection can emphasize hand boundaries and shape transitions before CNN classification. In general form, an image $I(x,y)$ is transformed into an edge representation $E(x,y)$, then a learned model estimates class probabilities:
 
-\[
+$$
 E=\mathcal{E}(I), \qquad \hat{c}=\mathrm{argmax}_{c\in\mathcal{C}} P(c\mid E;\theta).
-\]
+$$
 
-Here \(\mathcal{E}\) denotes an edge-processing operation, \(\mathcal{C}\) the gesture label set, and \(\theta\) learned CNN parameters. The thesis does not identify an edge operator, network architecture, input dimensions, dataset, training procedure, or trained parameters. These equations explain the stated concept; they are not a recovered model specification.
+Here $\mathcal{E}$ denotes an edge-processing operation, $\mathcal{C}$ the gesture label set, and $\theta$ learned CNN parameters. The thesis does not identify an edge operator, network architecture, input dimensions, dataset, training procedure, or trained parameters. These equations explain the stated concept; they are not a recovered model specification.
 
 The abstract separately describes OCR text extraction followed by CNN categorization. It gives no OCR engine, text-label schema, integration code, or measured performance. Those details therefore remain unspecified.
 
