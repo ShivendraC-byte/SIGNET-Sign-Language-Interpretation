@@ -12,7 +12,7 @@ The abstract proposes CNN-based Indian Sign Language hand-gesture recognition an
 
 ### Wearable gesture vocalizer
 
-The implementation chapter describes an Arduino Uno glove with four flex sensors, an accelerometer, and an HC-05 Bluetooth module. The Arduino sketch included here reads an ADXL345 accelerometer and applies fixed acceleration thresholds to produce the labels `Water`, `Food`, `Medicine`, `Washroom`, or `All Good`. It sends those text labels over Serial and Bluetooth; the sketch does not implement speech synthesis.
+The implementation chapter describes an Arduino Uno glove with five flex sensors, an accelerometer, and an HC-05 Bluetooth module. The Arduino sketch included here reads an ADXL345 accelerometer and applies fixed acceleration thresholds to produce the labels `Water`, `Food`, `Medicine`, `Washroom`, or `All Good`. It sends those text labels over Serial and Bluetooth; the sketch does not implement speech synthesis.
 
 ```mermaid
 flowchart LR
