@@ -9,7 +9,7 @@ Where the thesis does not identify a manufacturer or exact module variant, the m
 
 ## System overview
 
-The hardware chapter describes a glove carrying four flex sensors, an Arduino Uno, an accelerometer, and an HC-05 Bluetooth module. It describes the flex sensors as voltage dividers and the accelerometer on the Uno I²C pins. The supplied sketch, however, reads the ADXL345 and does not read flex-sensor analog inputs. See [technical notes](technical-notes.md) for the code behavior and source inconsistencies.
+The hardware chapter describes a glove carrying four flex sensors, an Arduino Uno, an accelerometer, and an HC-05 Bluetooth module. It describes the flex sensors as voltage dividers and the accelerometer on the Uno I²C pins.
 
 ## Components
 
