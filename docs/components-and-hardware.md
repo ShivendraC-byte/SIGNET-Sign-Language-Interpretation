@@ -9,7 +9,7 @@ Where the thesis does not identify a manufacturer or exact module variant, the m
 
 ## System overview
 
-The hardware chapter describes a glove carrying four flex sensors, an Arduino Uno, an accelerometer, and an HC-05 Bluetooth module. It describes the flex sensors as voltage dividers and the accelerometer on the Uno I²C pins.
+The hardware chapter and project build record describe a glove carrying five flex sensors, an Arduino Uno, an ADXL345 accelerometer, and an HC-05 Bluetooth module. The flex sensors are described as voltage dividers; the accelerometer uses the Uno I²C bus. In the sketch available here, only acceleration is read.
 
 ## Components
 
@@ -33,13 +33,13 @@ The hardware chapter describes a glove carrying four flex sensors, an Arduino Un
 
 **Datasheet:** [Analog Devices ADXL345 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf)
 
-### Flex sensors — four units
+### Flex sensors — five units
 
-**Role in the project:** The thesis describes four sensors placed along the glove fingers to detect bending.
+**Role in the project:** Five sensors are mounted along the glove fingers to detect bending.
 
 **Datasheet specifications:** The sensor manufacturer and part number are not provided in the thesis, so resistance range, bend life, dimensions, and bend characteristics cannot be stated reliably here.
 
-**Project record:** Four flex sensors are listed. The hardware text describes each as part of a voltage-divider arrangement, with a 1 kΩ resistor and an Arduino analog input. The sketch in this repository does not read any flex-sensor input, so their circuit is documented as described hardware rather than as verified working code.
+**Project record:** Five flex sensors are used. The hardware text describes each as part of a voltage-divider arrangement, with a 1 kΩ resistor and an Arduino analog input. The sketch in this repository does not read any flex-sensor input, so their circuit is documented as described hardware rather than as verified working code.
 
 **Datasheet:** Not available until the exact sensor make/model is identified.
 
@@ -57,7 +57,7 @@ The hardware chapter describes a glove carrying four flex sensors, an Arduino Un
 
 **Role in the project:** The glove is the wearable mounting surface. Wiring connects the sensors and controller; the thesis mentions a 1 kΩ resistor in each flex-sensor divider.
 
-**Project record:** The thesis lists the glove, connecting wires, and four 1 kΩ resistors for the flex-sensor circuits. It does not provide resistor tolerance or power rating, connector part numbers, or a full verified schematic. No datasheet-level claims are made for these generic parts.
+**Project record:** The thesis lists the glove, connecting wires, and 1 kΩ resistors for the flex-sensor circuits (one divider per sensor). It does not provide resistor tolerance or power rating, connector part numbers, or a full verified schematic. No datasheet-level claims are made for these generic parts.
 
 ## Wiring and documentation checks
 
