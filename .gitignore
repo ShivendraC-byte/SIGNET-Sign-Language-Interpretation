@@ -1,0 +1,12 @@
+# Arduino IDE and build output
+build/
+.pio/
+*.elf
+*.hex
+*.bin
+*.map
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
